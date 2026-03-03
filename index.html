@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Show and Hide - 3D Modern UI</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="icon" type="image/png" sizes="32x32" href="./MyLogo-removebg-preview.png">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #d9e3f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+h1 {
+    color: #1a1a1a;
+    font-size: 36px;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+p {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+button {
+    background: #d9e3f0;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: 8px 8px 20px #babecc, -8px -8px 20px #ffffff;
+    transition: all 0.2s ease;
+    margin-bottom: 50px;
+}
+
+button:hover {
+    box-shadow: inset 8px 8px 20px #babecc, inset -8px -8px 20px #ffffff;
+}
+
+.containerPassword {
+    position: relative;
+    width: 350px;
+    display: flex;
+}
+
+.containerPassword input {
+    width: 100%;
+    padding: 18px 55px 18px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    background: #d9e3f0;
+    box-shadow: 8px 8px 20px #babecc, -8px -8px 20px #ffffff;
+    transition: all 0.3s ease;
+}
+
+.containerPassword input:focus {
+    box-shadow: inset 8px 8px 20px #babecc, inset -8px -8px 20px #ffffff;
+}
+
+.containerPassword i {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #666;
+    font-size: 22px;
+    transition: all 0.2s ease;
+}
+
+.containerPassword i:hover {
+    color: #333;
+}
+
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.toast {
+    background: #d9e3f0;
+    color: #ff4500;
+    padding: 15px 25px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 6px 6px 15px #babecc, -6px -6px 15px #ffffff;
+    transform: translateX(150%) scale(0.5);
+    opacity: 0;
+    animation: toastIn 0.6s forwards;
+}
+
+@keyframes toastIn {
+    0% { transform: translateX(150%) scale(0.5); opacity: 0; }
+    60% { transform: translateX(-10px) scale(1.05); opacity: 1; }
+    80% { transform: translateX(5px) scale(0.98); }
+    100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes toastOut {
+    0% { transform: translateX(0) scale(1); opacity: 1; }
+    100% { transform: translateX(150%) scale(0.5); opacity: 0; }
+}
+
+/* Creator badge */
+.creator-badge {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #d9e3f0;
+    padding: 10px 20px;
+    border-radius: 25px;
+    box-shadow: 8px 8px 20px #babecc, -8px -8px 20px #ffffff;
+    font-weight: bold;
+    color: #1a1a1a;
+    font-size: 16px;
+    cursor: default;
+    transition: all 0.2s ease;
+}
+
+.creator-badge img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid #babecc;
+}
+
+.creator-badge:hover {
+    box-shadow: inset 8px 8px 20px #babecc, inset -8px -8px 20px #ffffff;
+}
+</style>
+</head>
+
+<body>
+<h1>Password Show and Hide</h1>
+<p>Click the eye icon to reveal or hide your password.</p>
+<a href="https://modern-stopwatch-by-future-titans.netlify.app/"><button>See More Projects</button></a>
+
+<div class="containerPassword">
+    <input type="password" id="password" placeholder="Enter your password">
+    <i class="fa-solid fa-eye-low-vision" id="eyeicon"></i>
+</div>
+
+<div id="toast-container"></div>
+
+<div class="creator-badge">
+    <img src="./MyLogo-removebg-preview.png" alt="Tahir Logo">
+    Tahir – FrontEnd Developer
+</div>
+
+<script>
+const eyeicon = document.getElementById("eyeicon");
+const password = document.getElementById("password");
+const toastContainer = document.getElementById("toast-container");
+
+
+eyeicon.addEventListener("click", () => {
+    if(password.value.trim() !== "") {
+        if(password.type === "password") {
+            password.type = "text";
+            eyeicon.className = 'fa-solid fa-eye';
+        } else {
+            password.type = "password";
+            eyeicon.className = 'fa-solid fa-eye-low-vision';
+        }
+    } else {
+        showToast("Enter Your Password Here..");
+    }
+});
+
+
+function showToast(msg) {
+
+    const existingToast = toastContainer.querySelector(".toast");
+    if(existingToast) {
+        existingToast.remove();
+    }
+
+    const toast = document.createElement("div");
+    toast.classList.add("toast");
+    toast.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${msg}`;
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.animation = "toastOut 0.6s forwards";
+        setTimeout(() => toast.remove(), 600);
+    }, 3000);
+}
+</script>
+</body>
+</html>
